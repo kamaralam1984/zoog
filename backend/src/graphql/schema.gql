@@ -1,0 +1,50 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type BusinessType {
+  description: String
+  founded: Int
+  id: String!
+  industry: String
+  location: String
+  name: String!
+  rating: String
+  website: String
+}
+
+type Query {
+  """List businesses with optional industry filter"""
+  businesses(industry: String, limit: Int! = 10, page: Int! = 1): [BusinessType!]!
+
+  """Universal search across all Zoogel data"""
+  search(limit: Int! = 10, page: Int! = 1, query: String!, type: String! = "web"): SearchResponse!
+
+  """Top businesses by rating"""
+  topBusinesses(limit: Int! = 5): [BusinessType!]!
+
+  """Trending topics by period"""
+  trends(period: String! = "today"): [TrendType!]!
+}
+
+type SearchResponse {
+  query: String!
+  results: [SearchResult!]!
+  total: Int!
+}
+
+type SearchResult {
+  description: String
+  source: String
+  title: String!
+  type: String
+  url: String
+}
+
+type TrendType {
+  category: String
+  change: String
+  rank: Int!
+  searches: String
+  topic: String!
+}
