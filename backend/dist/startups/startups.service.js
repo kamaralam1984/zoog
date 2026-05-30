@@ -16,6 +16,7 @@ exports.StartupsService = void 0;
 const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const typeorm_2 = require("typeorm");
+;
 const startup_entity_1 = require("./startup.entity");
 let StartupsService = class StartupsService {
     constructor(repo) {
@@ -34,7 +35,7 @@ let StartupsService = class StartupsService {
     async create(data) { return this.repo.save(this.repo.create(data)); }
     async search(query, page = 1, limit = 10) {
         const [data, total] = await this.repo.findAndCount({
-            where: [{ name: (0, typeorm_2.Like)(`%${query}%`) }, { sector: (0, typeorm_2.Like)(`%${query}%`) }],
+            where: [{ name: (0, typeorm_2.ILike)(`%${query}%`) }, { sector: (0, typeorm_2.ILike)(`%${query}%`) }],
             skip: (page - 1) * limit, take: limit,
         });
         return { data, total, page, limit };

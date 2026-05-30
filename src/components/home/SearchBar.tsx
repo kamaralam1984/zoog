@@ -99,12 +99,12 @@ export default function SearchBar({ large = false }: { large?: boolean }) {
     <div className="w-full max-w-2xl mx-auto">
       {/* Category tabs */}
       {large && (
-        <div className="flex items-center gap-1 mb-3 overflow-x-auto pb-1 scrollbar-hide">
+        <div className="flex items-center justify-center gap-1 mb-3 overflow-x-auto pb-1 scrollbar-hide">
           {SEARCH_CATEGORIES.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
+              className={`px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
                 activeCategory === cat
                   ? "bg-[#e8f0fe] text-[#1a73e8]"
                   : "text-[#5f6368] hover:bg-[#f1f3f4]"
@@ -123,7 +123,7 @@ export default function SearchBar({ large = false }: { large?: boolean }) {
             focused
               ? "border-[#1a73e8] shadow-[0_4px_24px_rgba(26,115,232,0.15)]"
               : "border-[#dadce0] search-shadow"
-          } ${large ? "py-4" : "py-3"}`}
+          } ${large ? "py-5" : "py-3.5"}`}
         >
           <Search size={large ? 22 : 18} className="text-[#9aa0a6] shrink-0" />
 

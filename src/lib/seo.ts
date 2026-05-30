@@ -28,7 +28,7 @@ export async function fetchBusiness(slug: string) {
   try {
     const q = slugToName(slug);
     const res = await fetch(`${API}/business/search?q=${encodeURIComponent(q)}&limit=1`, {
-      next: { revalidate: 3600 },
+      cache: 'no-store',
     });
     const data = await res.json();
     return (data.data ?? data.results ?? [])[0] ?? null;
@@ -39,7 +39,7 @@ export async function fetchSoftware(slug: string) {
   try {
     const q = slugToName(slug);
     const res = await fetch(`${API}/software/search?q=${encodeURIComponent(q)}&page=1`, {
-      next: { revalidate: 3600 },
+      cache: 'no-store',
     });
     const data = await res.json();
     return (data.data ?? data.results ?? [])[0] ?? null;
@@ -50,7 +50,7 @@ export async function fetchStartup(slug: string) {
   try {
     const q = slugToName(slug);
     const res = await fetch(`${API}/startups/search?q=${encodeURIComponent(q)}&limit=1`, {
-      next: { revalidate: 3600 },
+      cache: 'no-store',
     });
     const data = await res.json();
     return (data.data ?? data.results ?? [])[0] ?? null;
@@ -60,7 +60,7 @@ export async function fetchStartup(slug: string) {
 export async function fetchRelatedBusinesses(industry: string, excludeId: string) {
   try {
     const res = await fetch(`${API}/business?industry=${encodeURIComponent(industry)}&limit=4`, {
-      next: { revalidate: 3600 },
+      cache: 'no-store',
     });
     const data = await res.json();
     return (data.data ?? []).filter((b: any) => b.id !== excludeId).slice(0, 3);

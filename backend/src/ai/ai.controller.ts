@@ -9,7 +9,13 @@ export class AiController {
 
   @Get('status')
   @ApiOperation({ summary: 'AI service status' })
-  status() { return { online: true, claudeAvailable: this.svc.isKeyAvailable(), model: 'claude-sonnet-4-6', assistant: 'Golu' }; }
+  status() { return { online: true, available: this.svc.isKeyAvailable(), providers: this.svc.getProviders(), assistant: 'Golu' }; }
+
+  @Post('image-analysis')
+  @ApiOperation({ summary: 'Analyze image with GPT-4o Vision' })
+  analyzeImage(@Body() body: { imageUrl: string; prompt?: string }) {
+    return this.svc.analyzeImage(body.imageUrl, body.prompt);
+  }
 
   @Post('chat')
   @ApiOperation({ summary: 'Chat with Golu AI assistant' })

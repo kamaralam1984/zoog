@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Like, Not } from 'typeorm';
+import { Repository, ILike, Not } from 'typeorm';
 import { Business } from './business.entity';
 
 @Injectable()
@@ -10,7 +10,7 @@ export class BusinessService {
   async findAll(page = 1, limit = 20, industry?: string, search?: string) {
     const where: any = { isActive: true };
     if (industry) where.industry = industry;
-    if (search) where.name = Like(`%${search}%`);
+    if (search) where.name = ILike(`%${search}%`);
     const [data, total] = await this.repo.findAndCount({ where, skip: (page - 1) * limit, take: limit, order: { rating: 'DESC' } });
     return { data, total, page, limit };
   }
@@ -21,7 +21,7 @@ export class BusinessService {
 
   async search(query: string, page = 1, limit = 10) {
     const [data, total] = await this.repo.findAndCount({
-      where: [{ name: Like(`%${query}%`) }, { industry: Like(`%${query}%`) }],
+      where: [{ name: ILike(`%${query}%`) }, { industry: ILike(`%${query}%`) }],
       skip: (page - 1) * limit, take: limit,
     });
     return { data, total, page, limit };

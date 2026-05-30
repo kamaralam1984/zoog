@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Like } from 'typeorm';
+import { Repository, ILike } from 'typeorm';;
 import { Startup } from './startup.entity';
 
 @Injectable()
@@ -19,7 +19,7 @@ export class StartupsService {
   async create(data: Partial<Startup>) { return this.repo.save(this.repo.create(data)); }
   async search(query: string, page = 1, limit = 10) {
     const [data, total] = await this.repo.findAndCount({
-      where: [{ name: Like(`%${query}%`) }, { sector: Like(`%${query}%`) }],
+      where: [{ name: ILike(`%${query}%`) }, { sector: ILike(`%${query}%`) }],
       skip: (page - 1) * limit, take: limit,
     });
     return { data, total, page, limit };

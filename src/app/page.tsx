@@ -171,21 +171,6 @@ function PersonalizedSection({ user }: { user: { name: string; email: string } }
         </div>
       )}
 
-      {/* Quick links */}
-      <div className="flex items-center justify-center gap-3 flex-wrap">
-        {QUICK_LINKS.map(p => (
-          <Link key={p.href} href={p.href}
-            className="flex flex-col items-center gap-1 px-3 py-2 rounded-xl hover:bg-[#f8f9fa] transition-colors text-center">
-            <span className="text-xl">{p.icon}</span>
-            <span className="text-[10px] text-[#5f6368]">{p.label}</span>
-          </Link>
-        ))}
-        <Link href="/dashboard"
-          className="flex flex-col items-center gap-1 px-3 py-2 rounded-xl hover:bg-[#e8f0fe] transition-colors text-center">
-          <span className="text-xl">📊</span>
-          <span className="text-[10px] text-[#1a73e8] font-medium">Dashboard</span>
-        </Link>
-      </div>
     </motion.div>
   );
 }
@@ -218,15 +203,17 @@ export default function HomePage() {
         {/* Center panel */}
         <div className="flex-1 flex flex-col items-center justify-center overflow-hidden bg-white px-6">
 
-          {/* Logo */}
-          <DynamicLogo springX={x} springY={y} className="mb-8" />
+          <div className="w-full max-w-2xl flex flex-col items-center">
+            {/* Logo */}
+            <DynamicLogo springX={x} springY={y} className="mb-8" />
 
-          {!mounted || !isLoggedIn
-            ? <p className="text-sm text-[#5f6368] mb-5 font-medium">Search More. Discover Better.</p>
-            : null}
+            {!mounted || !isLoggedIn
+              ? <p className="text-sm text-[#5f6368] mb-5 font-medium">Search More. Discover Better.</p>
+              : null}
 
-          {/* Search */}
-          <div className="w-full max-w-3xl"><SearchBar large /></div>
+            {/* Search */}
+            <div className="w-full"><SearchBar large /></div>
+          </div>
 
           {/* Personalized section — logged in only */}
           {mounted && isLoggedIn && user && <PersonalizedSection user={user} />}

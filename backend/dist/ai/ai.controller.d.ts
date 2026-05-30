@@ -4,16 +4,37 @@ export declare class AiController {
     constructor(svc: AiService);
     status(): {
         online: boolean;
-        claudeAvailable: boolean;
-        model: string;
+        available: boolean;
+        providers: {
+            openai: string;
+            claude: string;
+            primary: string;
+        };
         assistant: string;
     };
+    analyzeImage(body: {
+        imageUrl: string;
+        prompt?: string;
+    }): Promise<{
+        description: string;
+        demo: boolean;
+        model?: undefined;
+    } | {
+        description: string;
+        demo: boolean;
+        model: string;
+    }>;
     chat(body: {
         messages?: any[];
         message: string;
     }): Promise<{
+        reply: string;
+        demo: boolean;
+        model?: undefined;
+    } | {
         reply: any;
         demo: boolean;
+        model: string;
     }>;
     chatSearch(body: {
         query: string;
@@ -30,16 +51,24 @@ export declare class AiController {
         summary: string;
         articleCount: number;
         demo: boolean;
+        model: string;
     }>;
     analyzeBusiness(body: any): Promise<{
         business: any;
         analysis: string;
         demo: boolean;
+        model: string;
     }>;
     scoreStartup(body: any): Promise<{
         startup: any;
         score: any;
         demo: boolean;
+        model: string;
+    } | {
+        startup: any;
+        score: any;
+        demo: boolean;
+        model?: undefined;
     }>;
     seo(body: {
         url: string;
@@ -50,6 +79,12 @@ export declare class AiController {
         url: string;
         seo: any;
         demo: boolean;
+        model: string;
+    } | {
+        url: string;
+        seo: any;
+        demo: boolean;
+        model?: undefined;
     }>;
     content(body: {
         type: string;
@@ -61,7 +96,9 @@ export declare class AiController {
         topic: string;
         tone: string;
         content: string;
+        wordCount: number;
         demo: boolean;
+        model: string;
     }>;
     predictTrends(body: {
         category: string;
@@ -70,12 +107,23 @@ export declare class AiController {
         category: string;
         predictions: any;
         demo: boolean;
+        model: string;
+    } | {
+        category: string;
+        predictions: any;
+        demo: boolean;
+        model?: undefined;
     }>;
     knowledgeGraph(body: {
         text: string;
     }): Promise<{
         graph: any;
         demo: boolean;
+        model: string;
+    } | {
+        graph: any;
+        demo: boolean;
+        model?: undefined;
     }>;
     agent(body: {
         goal: string;
@@ -84,6 +132,12 @@ export declare class AiController {
         goal: string;
         output: any;
         demo: boolean;
+        model: string;
+    } | {
+        goal: string;
+        output: any;
+        demo: boolean;
+        model?: undefined;
     }>;
     translate(body: {
         text: string;

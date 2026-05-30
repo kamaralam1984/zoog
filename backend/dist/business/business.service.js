@@ -26,7 +26,7 @@ let BusinessService = class BusinessService {
         if (industry)
             where.industry = industry;
         if (search)
-            where.name = (0, typeorm_2.Like)(`%${search}%`);
+            where.name = (0, typeorm_2.ILike)(`%${search}%`);
         const [data, total] = await this.repo.findAndCount({ where, skip: (page - 1) * limit, take: limit, order: { rating: 'DESC' } });
         return { data, total, page, limit };
     }
@@ -34,7 +34,7 @@ let BusinessService = class BusinessService {
     async create(data) { return this.repo.save(this.repo.create(data)); }
     async search(query, page = 1, limit = 10) {
         const [data, total] = await this.repo.findAndCount({
-            where: [{ name: (0, typeorm_2.Like)(`%${query}%`) }, { industry: (0, typeorm_2.Like)(`%${query}%`) }],
+            where: [{ name: (0, typeorm_2.ILike)(`%${query}%`) }, { industry: (0, typeorm_2.ILike)(`%${query}%`) }],
             skip: (page - 1) * limit, take: limit,
         });
         return { data, total, page, limit };

@@ -19,7 +19,7 @@ interface Props {
 
 export default function DynamicLogo({ springX, springY, className = "" }: Props) {
   const { theme } = useLogoTheme();
-  const colors = theme?.colors ?? DEFAULT_COLORS;
+  const colors = DEFAULT_COLORS;
   const particles = theme?.particles ?? [];
 
   return (
@@ -74,7 +74,7 @@ export default function DynamicLogo({ springX, springY, className = "" }: Props)
             <motion.span
               key={i}
               style={{ color: colors[i], fontSize: "7rem" }}
-              className="font-bold leading-none"
+              className="font-black leading-none"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.06, duration: 0.3 }}

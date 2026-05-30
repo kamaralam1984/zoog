@@ -16,6 +16,7 @@ exports.SoftwareService = void 0;
 const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const typeorm_2 = require("typeorm");
+;
 const software_entity_1 = require("./software.entity");
 let SoftwareService = class SoftwareService {
     constructor(repo) {
@@ -34,7 +35,7 @@ let SoftwareService = class SoftwareService {
     async create(data) { return this.repo.save(this.repo.create(data)); }
     async search(query, page = 1, limit = 10) {
         const [data, total] = await this.repo.findAndCount({
-            where: [{ name: (0, typeorm_2.Like)(`%${query}%`) }, { category: (0, typeorm_2.Like)(`%${query}%`) }],
+            where: [{ name: (0, typeorm_2.ILike)(`%${query}%`) }, { category: (0, typeorm_2.ILike)(`%${query}%`) }],
             skip: (page - 1) * limit, take: limit,
         });
         return { data, total, page, limit };
