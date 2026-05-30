@@ -1,8 +1,8 @@
 "use client";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-export default function OAuthCallbackPage() {
+function CallbackHandler() {
   const router = useRouter();
   const params = useSearchParams();
 
@@ -20,12 +20,23 @@ export default function OAuthCallbackPage() {
     }
   }, []);
 
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-[#f8f9fa]">
-      <div className="text-center">
-        <div className="w-8 h-8 border-2 border-[#1a73e8] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-        <p className="text-sm text-[#9aa0a6]">Signing you in…</p>
-      </div>
+  return null;
+}
+
+const Spinner = () => (
+  <div className="min-h-screen flex items-center justify-center bg-[#f8f9fa]">
+    <div className="text-center">
+      <div className="w-8 h-8 border-2 border-[#1a73e8] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+      <p className="text-sm text-[#9aa0a6]">Signing you in…</p>
     </div>
+  </div>
+);
+
+export default function OAuthCallbackPage() {
+  return (
+    <Suspense fallback={<Spinner />}>
+      <Spinner />
+      <CallbackHandler />
+    </Suspense>
   );
 }
